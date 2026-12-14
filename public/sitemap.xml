@@ -6,14 +6,24 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://hospitalramosmejia.netlify.app/servicios/organigrama.html</loc>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/alergia.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://hospitalramosmejia.netlify.app/servicios/faq.html</loc>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/alimentacion.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/anestesiologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/arancelamiento.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://hospitalramosmejia.netlify.app/servicios/areaprogramatica.html</loc>
@@ -21,14 +31,14 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hospitalramosmejia.netlify.app/servicios/codei.html</loc>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/bioeticaclinica.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://hospitalramosmejia.netlify.app/servicios/ryc.html</loc>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/bioeticainvestigacion.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://hospitalramosmejia.netlify.app/servicios/cardiologia.html</loc>
@@ -36,7 +46,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://hospitalramosmejia.netlify.app/servicios/clinica.html</loc>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/cardiovascular.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -46,12 +56,257 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/clinica.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/codei.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/contacto.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/cplastica.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/dermatologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/endocrinologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/enfermeria.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/epilepsia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/faq.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/farmacia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/fonoaudiologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/gastroenterologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/genetica.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/geriatria.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/ginecologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/hematologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/hemoterapia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/hepatologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/hipertensionarterial.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/imagenes.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/inmunocomprometidos.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/jornadas.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/kinesiologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/laboratorio.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/logotipos.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/matear.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/medicinadeldeporte.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/medicinanuclear.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/medicinapaliativa.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/nefrologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/neonatologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/neumotisiologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/neurocirugia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://hospitalramosmejia.netlify.app/servicios/neurologia.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/nutricion.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/obstetricia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/odontologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/oftalmologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/oncologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/organigrama.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/orl.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/osteoporosis.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/patologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://hospitalramosmejia.netlify.app/servicios/pediatria.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/porfirias.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/reumatologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/ryc.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/serviciosocial.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/traumatologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/urologia.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hospitalramosmejia.netlify.app/servicios/uti.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -27,7 +27,10 @@ function initNavbar() {
     } else {
       navbar.classList.remove('scrolled');
     }
-  });
+    if (!isManualScroll && window.scrollY < 100) {
+      setActiveNav('inicio');
+    }
+  }, { passive: true });
 
   if (mobileToggle && navMenu) {
     mobileToggle.addEventListener('click', () => {
@@ -40,6 +43,16 @@ function initNavbar() {
         navMenu.classList.remove('open');
         mobileToggle.classList.remove('active');
       });
+    });
+  }
+
+  function setActiveNav(id) {
+    navLinks.forEach(link => {
+      if (link.getAttribute('href') === `#${id}`) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
     });
   }
 
@@ -56,7 +69,7 @@ function initNavbar() {
     });
   });
 
-  // ScrollSpy para marcar la sección activa en el navbar en verde al hacer scroll
+  // ScrollSpy con IntersectionObserver para marcar la sección activa sin reflows
   const sectionIds = [
     'inicio',
     'autoridades',
@@ -73,32 +86,21 @@ function initNavbar() {
     .map(id => document.getElementById(id))
     .filter(Boolean);
 
-  function onScrollSpy() {
-    if (isManualScroll) return;
-    const scrollPos = window.scrollY + 140;
-
-    let currentSectionId = '';
-    for (let i = sections.length - 1; i >= 0; i--) {
-      const section = sections[i];
-      if (section.offsetTop <= scrollPos) {
-        currentSectionId = section.id;
-        break;
-      }
-    }
-
-    if (currentSectionId) {
-      navLinks.forEach(link => {
-        const href = link.getAttribute('href');
-        if (href === `#${currentSectionId}`) {
-          link.classList.add('active');
-        } else {
-          link.classList.remove('active');
+  if ('IntersectionObserver' in window && sections.length > 0) {
+    const observer = new IntersectionObserver(
+      entries => {
+        if (isManualScroll) return;
+        const visible = entries
+          .filter(e => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          setActiveNav(visible[0].target.id);
         }
-      });
-    }
+      },
+      { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
+    );
+    sections.forEach(sec => observer.observe(sec));
   }
-
-  window.addEventListener('scroll', onScrollSpy, { passive: true });
 }
 
 /* ==========================================================================
@@ -182,8 +184,18 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function normalizeText(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+let lastFocusedEl = null;
+
 function openModalEl(modal) {
   if (!modal) return;
+  lastFocusedEl = document.activeElement;
   modal.classList.add('active');
   modal.setAttribute('aria-hidden', 'false');
   modal.setAttribute('aria-modal', 'true');
@@ -196,6 +208,10 @@ function closeModalEl(modal) {
   modal.classList.remove('active');
   modal.setAttribute('aria-hidden', 'true');
   modal.removeAttribute('aria-modal');
+  if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+    lastFocusedEl.focus();
+  }
+  lastFocusedEl = null;
 }
 
 function renderNewsCards(container, items) {
@@ -435,6 +451,21 @@ function initSpecialties() {
 
   const specialties = HOSPITAL_DATA.specialties;
   totalCount.textContent = specialties.length;
+  const heroSpecCount = document.getElementById('hero-spec-count');
+  if (heroSpecCount) heroSpecCount.textContent = specialties.length;
+  const footerSpecCount = document.getElementById('footer-spec-count');
+  if (footerSpecCount) footerSpecCount.textContent = specialties.length;
+
+  const CATEGORY_MAP = {
+    'Médica': ['Médica', 'Médica y Neurociencias', 'Médica y Cuidados'],
+    'Quirúrgica': ['Quirúrgica'],
+    'Materno-Infantil': ['Materno-Infantil'],
+    'Diagnóstico por Imágenes': ['Diagnóstico por Imágenes'],
+    'Diagnóstico y Tratamiento': ['Diagnóstico y Tratamiento'],
+    'Cuidados Críticos': ['Cuidados Críticos'],
+    'Apoyo y Rehabilitación': ['Apoyo y Rehabilitación', 'Cuidados y Apoyo', 'Comunitaria y APS'],
+    'Institucional y Docencia': ['Institucional y Docencia', 'Institucional y Administrativa', 'Información al Paciente']
+  };
 
   let currentCategory = 'all';
   let searchQuery = '';
@@ -448,16 +479,20 @@ function initSpecialties() {
     container.innerHTML = '';
 
     const filtered = specialties.filter(item => {
-      const matchesCat = currentCategory === 'all' || item.category === currentCategory;
-      const q = searchQuery.toLowerCase().trim();
+      const matchesCat =
+        currentCategory === 'all' ||
+        (CATEGORY_MAP[currentCategory]
+          ? CATEGORY_MAP[currentCategory].includes(item.category)
+          : item.category === currentCategory);
+      const q = normalizeText(searchQuery).trim();
       const matchesQuery = !q ||
-        item.title.toLowerCase().includes(q) ||
-        (item.chief && item.chief.toLowerCase().includes(q)) ||
-        (item.location && item.location.toLowerCase().includes(q)) ||
-        (item.category && item.category.toLowerCase().includes(q)) ||
-        (item.historicalOrigin && item.historicalOrigin.toLowerCase().includes(q)) ||
-        (item.historicalFigures && item.historicalFigures.some(f => f.toLowerCase().includes(q))) ||
-        (item.pioneeringMilestones && item.pioneeringMilestones.some(m => m.toLowerCase().includes(q)));
+        normalizeText(item.title).includes(q) ||
+        (item.chief && normalizeText(item.chief).includes(q)) ||
+        (item.location && normalizeText(item.location).includes(q)) ||
+        (item.category && normalizeText(item.category).includes(q)) ||
+        (item.historicalOrigin && normalizeText(item.historicalOrigin).includes(q)) ||
+        (item.historicalFigures && item.historicalFigures.some(f => normalizeText(f).includes(q))) ||
+        (item.pioneeringMilestones && item.pioneeringMilestones.some(m => normalizeText(m).includes(q)));
 
       return matchesCat && matchesQuery;
     });
@@ -469,7 +504,7 @@ function initSpecialties() {
       container.innerHTML = `
         <div class="no-results" style="grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; color: #64748b;">
           <span style="font-size: 3rem; display: block; margin-bottom: 1rem;">🔍</span>
-          <h3>No encontramos servicios que coincidan con "${searchQuery}"</h3>
+          <h3>No encontramos servicios que coincidan con "${escapeHtml(searchQuery)}"</h3>
           <p>Pruebe buscando por especialidad, patología o referente histórico (ej: "Cardiología", "Rosenbaum", "Grierson", "Justo").</p>
         </div>
       `;
@@ -635,6 +670,9 @@ function initSpecialties() {
       render();
     });
   });
+
+  // Render inicial inmediato del catálogo de especialidades al cargar la página
+  render();
 }
 
 function openSpecialtyModal(spec) {
@@ -771,12 +809,12 @@ function initDirectory() {
 
   function render(query = '') {
     tbody.innerHTML = '';
-    const q = query.toLowerCase().trim();
+    const q = normalizeText(query).trim();
     const filtered = contacts.filter(c => {
-      const decodedMail = decodeSafeEmail(c.email).toLowerCase();
+      const decodedMail = normalizeText(decodeSafeEmail(c.email));
       return !q ||
-        c.service.toLowerCase().includes(q) ||
-        c.interno.toLowerCase().includes(q) ||
+        normalizeText(c.service).includes(q) ||
+        normalizeText(c.interno).includes(q) ||
         decodedMail.includes(q);
     });
 
@@ -784,7 +822,7 @@ function initDirectory() {
       tbody.innerHTML = `
         <tr>
           <td colspan="4" style="text-align:center; padding: 2rem; color: #64748b;">
-            No se encontró ningún interno con el término "${query}".
+            No se encontró ningún interno con el término "${escapeHtml(query)}".
           </td>
         </tr>
       `;
@@ -939,10 +977,37 @@ function initModals() {
     });
   }
 
-  // Close modals on ESC
+  // Close modals on ESC & Focus Trap on Tab
   document.addEventListener('keydown', (e) => {
+    const activeModals = document.querySelectorAll('.modal-overlay.active');
+    if (activeModals.length === 0) return;
+    const currentModal = activeModals[activeModals.length - 1];
+
     if (e.key === 'Escape') {
-      document.querySelectorAll('.modal-overlay.active').forEach(m => closeModalEl(m));
+      activeModals.forEach(m => closeModalEl(m));
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const focusable = Array.from(
+        currentModal.querySelectorAll(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter(el => el.offsetParent !== null);
+
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey) {
+        if (document.activeElement === first || !currentModal.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !currentModal.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 

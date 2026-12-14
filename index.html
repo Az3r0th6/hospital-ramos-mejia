@@ -8,7 +8,7 @@
 
   <!-- SEO & SEM Metatags -->
   <meta name="description"
-    content="Portal Oficial del Hospital General de Agudos Dr. José María Ramos Mejía - GCABA. Guardia médica 24hs, turnos (147), 60 especialidades, directorio telefónico, docencia UBA y ubicación en Balvanera." />
+    content="Portal Oficial del Hospital General de Agudos Dr. José María Ramos Mejía - GCABA. Guardia médica 24hs, turnos (147), 59 especialidades, directorio telefónico, docencia UBA y ubicación en Balvanera." />
   <meta name="keywords"
     content="hospital ramos mejia, salud publica, buenos aires, guardia 24hs, turnos hospital ramos mejia, balvanera, comuna 3, especialidades medicas, residencia medica, UBA, GCABA, general urquiza 609" />
   <meta name="author" content="Hospital General de Agudos Dr. José María Ramos Mejía - GCABA" />
@@ -55,7 +55,7 @@
     "sameAs": [
       "https://www.instagram.com/hospitalgeneralramosmejia?cplk=NzVpdXkwbHF2MnY3"
     ],
-    "description": "Hospital público de alta complejidad de la Ciudad Autónoma de Buenos Aires, fundado en 1868. Guardia médica permanente de 24hs, 60 especialidades, centro universitario UBA e investigación clínica.",
+    "description": "Hospital público de alta complejidad de la Ciudad Autónoma de Buenos Aires, fundado en 1868. Guardia médica permanente de 24hs, 59 especialidades, centro universitario UBA e investigación clínica.",
     "telephone": "+54-11-4127-0200",
     "emergencyTelephone": "107",
     "address": {
@@ -93,9 +93,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
     rel="stylesheet">
 
+  <link rel="preload" as="image" href="/hero.webp" type="image/webp" />
   <link rel="stylesheet" href="./style.css" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
@@ -132,7 +133,10 @@
     <div class="nav-container">
       <a href="#inicio" class="logo-link">
         <div class="logo">
-          <img src="/logo.png?v=2026.5" alt="Escudo Hospital Ramos Mejía" class="logo-img" width="52" height="52" />
+          <picture>
+            <source srcset="/logo.webp?v=2026.6" type="image/webp" />
+            <img src="/logo.png?v=2026.6" alt="Escudo Hospital Ramos Mejía" class="logo-img" width="115" height="52" />
+          </picture>
           <div class="logo-text">
             <h1>Hospital Ramos Mejía</h1>
             <p>Hospital General de Agudos • GCABA</p>
@@ -163,8 +167,11 @@
   <!-- HERO PRINCIPAL -->
   <header id="inicio" class="hero">
     <div class="hero-bg">
-      <img src="/hero.jpg" alt="Fachada del Hospital General de Agudos Ramos Mejía" class="hero-img"
-        fetchpriority="high" width="1600" height="900">
+      <picture>
+        <source srcset="/hero.webp" type="image/webp" />
+        <img src="/hero.jpg" alt="Fachada del Hospital General de Agudos Ramos Mejía" class="hero-img"
+          fetchpriority="high" decoding="async" width="1024" height="682">
+      </picture>
       <div class="hero-overlay"></div>
     </div>
     <div class="hero-content">
@@ -180,7 +187,7 @@
 
       <div class="hero-buttons fade-in-up delay-3">
         <a href="#especialidades" class="btn btn-primary">
-          <span>🩺 Explorar 60 Especialidades</span>
+          <span>🩺 Explorar <span id="hero-spec-count">59</span> Especialidades</span>
         </a>
         <a href="#noticias" class="btn btn-outline-light" id="hero-news-btn">
           <span>📰 Novedades 2026</span>
@@ -309,7 +316,7 @@
           </div>
           <div class="authority-info">
             <span class="authority-role">Gerencia Operativa de Gestión Administrativa, Económica y Financiera</span>
-            <h3 class="authority-name">Ximena Romero Sánchez</h3>
+            <h3 class="authority-name">Lic. Ximena Romero Sánchez</h3>
             <p class="authority-desc">Administración presupuestaria, contrataciones, compras y gestión financiera
               institucional.</p>
           </div>
@@ -389,7 +396,7 @@
         <button class="pill" data-category="Diagnóstico y Tratamiento">Diagnóstico y Lab</button>
         <button class="pill" data-category="Cuidados Críticos">Cuidados Críticos (UTI)</button>
         <button class="pill" data-category="Apoyo y Rehabilitación">Apoyo y Rehabilitación</button>
-        <button class="pill" data-category="Institucional y Docencia">Docencia y Comités</button>
+        <button class="pill" data-category="Institucional y Docencia">Institucional y Docencia</button>
       </div>
 
       <!-- Grid de Especialidades Dinámico -->
@@ -421,7 +428,7 @@
   <!-- SECCIÓN: ÁREA PROGRAMÁTICA Y CENTROS DE SALUD -->
   <section id="area-programatica-sec" class="section bg-light">
     <div class="section-container split-layout">
-      <div class="split-text slide-in-left">
+      <div class="split-text">
         <h4 class="section-subtitle">Atención Primaria y Comunidad</h4>
         <h2 class="section-title">Área Programática y CeSACs</h2>
         <p>
@@ -447,7 +454,7 @@
             Programática →</a>
         </div>
       </div>
-      <div class="split-image slide-in-right">
+      <div class="split-image">
         <img src="/fot/clinica.jpg?v=2026.2" alt="Pabellón del Área Programática" class="rounded-shadow-img"
           loading="lazy" width="800" height="533" />
       </div>
@@ -587,7 +594,8 @@
 
       <!-- PESTAÑAS INTERACTIVAS DE HISTORIA -->
       <div class="history-tabs-container">
-        <div class="history-tabs-nav" id="history-tabs-nav" role="tablist" aria-label="Secciones de historia hospitalaria">
+        <div class="history-tabs-nav" id="history-tabs-nav" role="tablist"
+          aria-label="Secciones de historia hospitalaria">
           <button class="history-tab-btn active" data-tab="nobel" role="tab" aria-selected="true">
             <span>🎖️</span> Premios Nobel en el Ramos
           </button>
@@ -656,7 +664,7 @@
     <!-- BLOQUE 2: UBICACIÓN Y CÓMO LLEGAR (UNO ABAJO DEL OTRO) -->
     <div id="como-llegar" class="contacto-bloque">
       <div class="section-container split-layout">
-        <div class="split-text slide-in-left">
+        <div class="split-text">
           <h4 class="section-subtitle">Ubicación y Accesibilidad</h4>
           <h2 class="section-title">Cómo Llegar al Hospital Ramos Mejía</h2>
           <p><strong>Dirección:</strong> General Urquiza 609, C1221ADC, Balvanera, Ciudad Autónoma de Buenos Aires.</p>
@@ -693,7 +701,7 @@
           </div>
         </div>
 
-        <div class="split-map slide-in-right">
+        <div class="split-map">
           <div class="map-frame">
             <iframe title="Mapa del Hospital Ramos Mejía en Google Maps"
               src="https://maps.google.com/maps?q=Hospital+General+de+Agudos+Dr.+Jos%C3%A9+Mar%C3%ADa+Ramos+Mej%C3%ADa,+Gral.+Urquiza+609,+Buenos+Aires&t=&z=15&ie=UTF8&iwloc=&output=embed"
@@ -710,8 +718,11 @@
     <div class="footer-container">
       <div class="footer-col brand-col">
         <div class="footer-brand">
-          <img src="/logo.png?v=2026.5" alt="Escudo Hospital Ramos Mejía" class="footer-logo" loading="lazy" width="46"
-            height="46">
+          <picture>
+            <source srcset="/logo.webp?v=2026.6" type="image/webp" />
+            <img src="/logo.png?v=2026.6" alt="Escudo Hospital Ramos Mejía" class="footer-logo" loading="lazy"
+              width="102" height="46">
+          </picture>
           <div>
             <h3>Hospital Ramos Mejía</h3>
             <p>Hospital General de Agudos</p>
@@ -732,7 +743,7 @@
         <ul class="footer-links">
           <li><a href="#autoridades">Autoridades del Hospital</a></li>
           <li><a href="#noticias">Noticias Institucionales</a></li>
-          <li><a href="#especialidades">Especialidades Médicas (60)</a></li>
+          <li><a href="#especialidades">Especialidades Médicas (<span id="footer-spec-count">59</span>)</a></li>
           <li><a href="#tramites">Guía al Paciente</a></li>
           <li><a href="#docencia">Docencia y Residencias (UBA)</a></li>
           <li><a href="#galeria">Recorrido Fotográfico</a></li>
